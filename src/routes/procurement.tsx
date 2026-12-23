@@ -2,7 +2,6 @@ import { useMemo, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
-  ClipboardCheck,
   Calendar,
   ChevronDown,
   Download,
@@ -101,9 +100,6 @@ function Procurement() {
               >
                 <Sparkles className="size-3.5" /> Suggestions
               </button>
-              <Link to="/procurement/receiving" className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-border bg-surface px-3 text-sm font-medium hover:border-border-strong">
-                <ClipboardCheck className="size-3.5" /> Receive goods
-              </Link>
               <Link to="/procurement/new" className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
                 <Plus className="size-3.5" /> New purchase order
               </Link>

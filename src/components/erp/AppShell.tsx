@@ -77,8 +77,6 @@ const paletteCommands = [
       { label: "Executive dashboard", to: "/" },
       { label: "My desk", to: "/my-desk" },
       { label: "Purchase orders", to: "/procurement" },
-      { label: "Goods receipt (GRN)", to: "/procurement/receiving" },
-      { label: "Gate entry", to: "/procurement/gate-in" },
       { label: "Product detail", to: "/inventory" },
       { label: "Quality check", to: "/quality" },
       { label: "AI workbench", to: "/ai-workbench" },
@@ -89,7 +87,6 @@ const paletteCommands = [
     items: [
       { label: "New purchase order", to: "/procurement/new" },
       { label: "New sales order", to: "/procurement" },
-      { label: "New GRN", to: "/procurement/grn/new" },
       { label: "New QC case", to: "/quality" },
     ],
   },
