@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
 import {
   Bell,
   Boxes,
@@ -71,10 +71,37 @@ const groups: { group: string; items: NavItem[] }[] = [
 ];
 
 const paletteCommands = [
-  { group: "Go to", items: ["Executive dashboard", "My desk", "Purchase orders", "Product detail", "Quality check", "AI workbench"] },
-  { group: "Create", items: ["New purchase order", "New sales order", "New GRN", "New QC case"] },
-  { group: "Ask AI", items: ["Create delayed PO report", "Stock exposed against confirmed orders", "Supplier follow-up brief"] },
-];
+  {
+    group: "Go to",
+    items: [
+      { label: "Executive dashboard", to: "/" },
+      { label: "My desk", to: "/my-desk" },
+      { label: "Purchase orders", to: "/procurement" },
+      { label: "Goods receipt (GRN)", to: "/procurement/receiving" },
+      { label: "Gate entry", to: "/procurement/gate-in" },
+      { label: "Product detail", to: "/inventory" },
+      { label: "Quality check", to: "/quality" },
+      { label: "AI workbench", to: "/ai-workbench" },
+    ],
+  },
+  {
+    group: "Create",
+    items: [
+      { label: "New purchase order", to: "/procurement/new" },
+      { label: "New sales order", to: "/procurement" },
+      { label: "New GRN", to: "/procurement/grn/new" },
+      { label: "New QC case", to: "/quality" },
+    ],
+  },
+  {
+    group: "Ask AI",
+    items: [
+      { label: "Create delayed PO report", to: "/ai-workbench" },
+      { label: "Stock exposed against confirmed orders", to: "/ai-workbench" },
+      { label: "Supplier follow-up brief", to: "/ai-workbench" },
+    ],
+  },
+] as const;
 
 function NavList({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
@@ -86,7 +113,10 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
           <p className="label-caps px-2 pb-1.5">{g.group}</p>
           <ul className="space-y-0.5">
             {g.items.map((item) => {
-              const active = item.to === pathname || (item.to === "/sourcing" && pathname.startsWith("/sourcing/"));
+              const active =
+                item.to === pathname ||
+                (item.to === "/sourcing" && pathname.startsWith("/sourcing/")) ||
+                (item.to === "/procurement" && pathname.startsWith("/procurement/"));
               const inner = (
                 <>
                   <item.icon
@@ -151,6 +181,7 @@ export function AppShell({
 }) {
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -272,9 +303,15 @@ export function AppShell({
           <CommandEmpty>Nothing matched. Try “PO-2026” or “Fine Brick Knit”.</CommandEmpty>
           {paletteCommands.map((g) => (
             <CommandGroup key={g.group} heading={g.group}>
-              {g.items.map((i) => (
-                <CommandItem key={i} onSelect={() => setPaletteOpen(false)}>
-                  {i}
+                {g.items.map((item) => (
+                  <CommandItem
+                    key={item.label}
+                    onSelect={() => {
+                      setPaletteOpen(false);
+                      void navigate({ to: item.to });
+                    }}
+                  >
+                    {item.label}
                 </CommandItem>
               ))}
             </CommandGroup>

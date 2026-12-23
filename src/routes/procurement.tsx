@@ -1,7 +1,8 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ClipboardCheck,
   Calendar,
   ChevronDown,
   Download,
@@ -13,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { AppShell } from "@/components/erp/AppShell";
+import { ProcurementWorkspace } from "@/components/erp/ProcurementWorkspace";
 import {
   AiTag,
   Confidence,
@@ -83,6 +85,7 @@ function Procurement() {
   return (
     <AppShell breadcrumb={["Operations", "Procurement", "Purchase orders"]}>
       <div className="space-y-5">
+        <ProcurementWorkspace active="orders" />
         <PageHeader
           eyebrow="Procurement"
           title="Purchase orders"
@@ -98,9 +101,12 @@ function Procurement() {
               >
                 <Sparkles className="size-3.5" /> Suggestions
               </button>
-              <button className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
+              <Link to="/procurement/receiving" className="inline-flex h-9 items-center gap-1.5 rounded-sm border border-border bg-surface px-3 text-sm font-medium hover:border-border-strong">
+                <ClipboardCheck className="size-3.5" /> Receive goods
+              </Link>
+              <Link to="/procurement/new" className="inline-flex h-9 items-center gap-1.5 rounded-sm bg-primary px-3 text-sm font-semibold text-primary-foreground hover:opacity-90">
                 <Plus className="size-3.5" /> New purchase order
-              </button>
+              </Link>
             </>
           }
         />
@@ -349,9 +355,9 @@ function Procurement() {
                       </div>
                       <div className="mt-2.5 flex items-center justify-between gap-2">
                         <Confidence value={s.confidence} />
-                        <button className="inline-flex items-center gap-1 rounded-sm bg-primary px-2 py-1 text-[11px] font-semibold text-primary-foreground">
+                        <Link to="/procurement/new" className="inline-flex items-center gap-1 rounded-sm bg-primary px-2 py-1 text-[11px] font-semibold text-primary-foreground">
                           Raise PO <ArrowRight className="size-3" />
-                        </button>
+                        </Link>
                       </div>
                     </li>
                   ))}
