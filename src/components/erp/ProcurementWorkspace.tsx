@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
-import { ClipboardList, FilePlus2 } from "lucide-react";
+import { ClipboardList, FilePlus2, PackageCheck, Truck } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -13,6 +13,8 @@ import { cn } from "@/lib/utils";
 const tabs = [
   { id: "orders", label: "Purchase orders", to: "/procurement", icon: ClipboardList },
   { id: "new-po", label: "New purchase order", to: "/procurement/new", icon: FilePlus2 },
+  { id: "grn", label: "Goods receipt (GRN)", to: "/procurement/grn", icon: PackageCheck },
+  { id: "gate-in", label: "Gate entry", to: "/procurement/gate-in", icon: Truck },
 ] as const;
 
 export function ProcurementWorkspace({

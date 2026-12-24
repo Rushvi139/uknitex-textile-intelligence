@@ -86,6 +86,9 @@ const paletteCommands = [
     group: "Create",
     items: [
       { label: "New purchase order", to: "/procurement/new" },
+      { label: "Goods receipt (GRN)", to: "/procurement/grn" },
+      { label: "Create goods receipt", to: "/procurement/grn/new" },
+      { label: "Gate entry", to: "/procurement/gate-in" },
       { label: "New sales order", to: "/procurement" },
       { label: "New QC case", to: "/quality" },
     ],
