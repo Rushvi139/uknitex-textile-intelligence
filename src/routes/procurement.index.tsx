@@ -29,7 +29,7 @@ import {
 import { inr, poKpis, purchaseOrders, reorderSuggestions } from "@/lib/erp-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/procurement")({
+export const Route = createFileRoute("/procurement/")({
   head: () => ({
     meta: [
       { title: "Purchase Orders — UKNITEX Procurement Command Centre" },

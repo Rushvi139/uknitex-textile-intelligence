@@ -14,14 +14,14 @@ import { Route as AiWorkbenchRouteImport } from './routes/ai-workbench'
 import { Route as CrmRouteImport } from './routes/crm'
 import { Route as InventoryRouteImport } from './routes/inventory'
 import { Route as MyDeskRouteImport } from './routes/my-desk'
-import { Route as ProcurementRouteImport } from './routes/procurement'
 import { Route as QualityRouteImport } from './routes/quality'
 import { Route as SourcingRouteImport } from './routes/sourcing'
+import { Route as ProcurementIndexRouteImport } from './routes/procurement.index'
 import { Route as ProcurementGateInRouteImport } from './routes/procurement.gate-in'
-import { Route as ProcurementGrnRouteImport } from './routes/procurement.grn'
 import { Route as ProcurementNewRouteImport } from './routes/procurement.new'
 import { Route as SourcingIndexRouteImport } from './routes/sourcing.index'
 import { Route as SourcingDevelopmentsRouteImport } from './routes/sourcing.developments'
+import { Route as ProcurementGrnIndexRouteImport } from './routes/procurement.grn.index'
 import { Route as ProcurementGrnNewRouteImport } from './routes/procurement.grn.new'
 import { Route as SourcingDevelopmentsIdRouteImport } from './routes/sourcing.developments_.$id'
 
@@ -50,11 +50,6 @@ const MyDeskRoute = MyDeskRouteImport.update({
   path: '/my-desk',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProcurementRoute = ProcurementRouteImport.update({
-  id: '/procurement',
-  path: '/procurement',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const QualityRoute = QualityRouteImport.update({
   id: '/quality',
   path: '/quality',
@@ -65,20 +60,20 @@ const SourcingRoute = SourcingRouteImport.update({
   path: '/sourcing',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProcurementGateInRoute = ProcurementGateInRouteImport.update({
-  id: '/gate-in',
-  path: '/gate-in',
-  getParentRoute: () => ProcurementRoute,
+const ProcurementIndexRoute = ProcurementIndexRouteImport.update({
+  id: '/procurement/',
+  path: '/procurement/',
+  getParentRoute: () => rootRouteImport,
 } as any)
-const ProcurementGrnRoute = ProcurementGrnRouteImport.update({
-  id: '/grn',
-  path: '/grn',
-  getParentRoute: () => ProcurementRoute,
+const ProcurementGateInRoute = ProcurementGateInRouteImport.update({
+  id: '/procurement/gate-in',
+  path: '/procurement/gate-in',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const ProcurementNewRoute = ProcurementNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => ProcurementRoute,
+  id: '/procurement/new',
+  path: '/procurement/new',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SourcingIndexRoute = SourcingIndexRouteImport.update({
   id: '/',
@@ -90,10 +85,15 @@ const SourcingDevelopmentsRoute = SourcingDevelopmentsRouteImport.update({
   path: '/developments',
   getParentRoute: () => SourcingRoute,
 } as any)
+const ProcurementGrnIndexRoute = ProcurementGrnIndexRouteImport.update({
+  id: '/procurement/grn/',
+  path: '/procurement/grn/',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ProcurementGrnNewRoute = ProcurementGrnNewRouteImport.update({
-  id: '/new',
-  path: '/new',
-  getParentRoute: () => ProcurementGrnRoute,
+  id: '/procurement/grn/new',
+  path: '/procurement/grn/new',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const SourcingDevelopmentsIdRoute = SourcingDevelopmentsIdRouteImport.update({
   id: '/developments_/$id',
@@ -107,16 +107,16 @@ export interface FileRoutesByFullPath {
   '/crm': typeof CrmRoute
   '/inventory': typeof InventoryRoute
   '/my-desk': typeof MyDeskRoute
-  '/procurement': typeof ProcurementRouteWithChildren
   '/quality': typeof QualityRoute
   '/sourcing': typeof SourcingRouteWithChildren
   '/procurement/gate-in': typeof ProcurementGateInRoute
-  '/procurement/grn': typeof ProcurementGrnRouteWithChildren
   '/procurement/new': typeof ProcurementNewRoute
   '/sourcing/developments': typeof SourcingDevelopmentsRoute
+  '/procurement/': typeof ProcurementIndexRoute
   '/sourcing/': typeof SourcingIndexRoute
   '/procurement/grn/new': typeof ProcurementGrnNewRoute
   '/sourcing/developments/$id': typeof SourcingDevelopmentsIdRoute
+  '/procurement/grn/': typeof ProcurementGrnIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -124,15 +124,15 @@ export interface FileRoutesByTo {
   '/crm': typeof CrmRoute
   '/inventory': typeof InventoryRoute
   '/my-desk': typeof MyDeskRoute
-  '/procurement': typeof ProcurementRouteWithChildren
   '/quality': typeof QualityRoute
   '/procurement/gate-in': typeof ProcurementGateInRoute
-  '/procurement/grn': typeof ProcurementGrnRouteWithChildren
   '/procurement/new': typeof ProcurementNewRoute
   '/sourcing/developments': typeof SourcingDevelopmentsRoute
+  '/procurement': typeof ProcurementIndexRoute
   '/sourcing': typeof SourcingIndexRoute
   '/procurement/grn/new': typeof ProcurementGrnNewRoute
   '/sourcing/developments/$id': typeof SourcingDevelopmentsIdRoute
+  '/procurement/grn': typeof ProcurementGrnIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -141,16 +141,16 @@ export interface FileRoutesById {
   '/crm': typeof CrmRoute
   '/inventory': typeof InventoryRoute
   '/my-desk': typeof MyDeskRoute
-  '/procurement': typeof ProcurementRouteWithChildren
   '/quality': typeof QualityRoute
   '/sourcing': typeof SourcingRouteWithChildren
   '/procurement/gate-in': typeof ProcurementGateInRoute
-  '/procurement/grn': typeof ProcurementGrnRouteWithChildren
   '/procurement/new': typeof ProcurementNewRoute
   '/sourcing/developments': typeof SourcingDevelopmentsRoute
+  '/procurement/': typeof ProcurementIndexRoute
   '/sourcing/': typeof SourcingIndexRoute
   '/procurement/grn/new': typeof ProcurementGrnNewRoute
   '/sourcing/developments_/$id': typeof SourcingDevelopmentsIdRoute
+  '/procurement/grn/': typeof ProcurementGrnIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -160,16 +160,16 @@ export interface FileRouteTypes {
     | '/crm'
     | '/inventory'
     | '/my-desk'
-    | '/procurement'
     | '/quality'
     | '/sourcing'
     | '/procurement/gate-in'
-    | '/procurement/grn'
     | '/procurement/new'
     | '/sourcing/developments'
+    | '/procurement/'
     | '/sourcing/'
     | '/procurement/grn/new'
     | '/sourcing/developments/$id'
+    | '/procurement/grn/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -177,15 +177,15 @@ export interface FileRouteTypes {
     | '/crm'
     | '/inventory'
     | '/my-desk'
-    | '/procurement'
     | '/quality'
     | '/procurement/gate-in'
-    | '/procurement/grn'
     | '/procurement/new'
     | '/sourcing/developments'
+    | '/procurement'
     | '/sourcing'
     | '/procurement/grn/new'
     | '/sourcing/developments/$id'
+    | '/procurement/grn'
   id:
     | '__root__'
     | '/'
@@ -193,16 +193,16 @@ export interface FileRouteTypes {
     | '/crm'
     | '/inventory'
     | '/my-desk'
-    | '/procurement'
     | '/quality'
     | '/sourcing'
     | '/procurement/gate-in'
-    | '/procurement/grn'
     | '/procurement/new'
     | '/sourcing/developments'
+    | '/procurement/'
     | '/sourcing/'
     | '/procurement/grn/new'
     | '/sourcing/developments_/$id'
+    | '/procurement/grn/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -211,9 +211,13 @@ export interface RootRouteChildren {
   CrmRoute: typeof CrmRoute
   InventoryRoute: typeof InventoryRoute
   MyDeskRoute: typeof MyDeskRoute
-  ProcurementRoute: typeof ProcurementRouteWithChildren
   QualityRoute: typeof QualityRoute
   SourcingRoute: typeof SourcingRouteWithChildren
+  ProcurementGateInRoute: typeof ProcurementGateInRoute
+  ProcurementNewRoute: typeof ProcurementNewRoute
+  ProcurementIndexRoute: typeof ProcurementIndexRoute
+  ProcurementGrnNewRoute: typeof ProcurementGrnNewRoute
+  ProcurementGrnIndexRoute: typeof ProcurementGrnIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -253,13 +257,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MyDeskRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/procurement': {
-      id: '/procurement'
-      path: '/procurement'
-      fullPath: '/procurement'
-      preLoaderRoute: typeof ProcurementRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/quality': {
       id: '/quality'
       path: '/quality'
@@ -274,26 +271,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SourcingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/procurement/': {
+      id: '/procurement/'
+      path: '/procurement'
+      fullPath: '/procurement/'
+      preLoaderRoute: typeof ProcurementIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/procurement/gate-in': {
       id: '/procurement/gate-in'
-      path: '/gate-in'
+      path: '/procurement/gate-in'
       fullPath: '/procurement/gate-in'
       preLoaderRoute: typeof ProcurementGateInRouteImport
-      parentRoute: typeof ProcurementRoute
-    }
-    '/procurement/grn': {
-      id: '/procurement/grn'
-      path: '/grn'
-      fullPath: '/procurement/grn'
-      preLoaderRoute: typeof ProcurementGrnRouteImport
-      parentRoute: typeof ProcurementRoute
+      parentRoute: typeof rootRouteImport
     }
     '/procurement/new': {
       id: '/procurement/new'
-      path: '/new'
+      path: '/procurement/new'
       fullPath: '/procurement/new'
       preLoaderRoute: typeof ProcurementNewRouteImport
-      parentRoute: typeof ProcurementRoute
+      parentRoute: typeof rootRouteImport
     }
     '/sourcing/': {
       id: '/sourcing/'
@@ -309,12 +306,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SourcingDevelopmentsRouteImport
       parentRoute: typeof SourcingRoute
     }
+    '/procurement/grn/': {
+      id: '/procurement/grn/'
+      path: '/procurement/grn'
+      fullPath: '/procurement/grn/'
+      preLoaderRoute: typeof ProcurementGrnIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/procurement/grn/new': {
       id: '/procurement/grn/new'
-      path: '/new'
+      path: '/procurement/grn/new'
       fullPath: '/procurement/grn/new'
       preLoaderRoute: typeof ProcurementGrnNewRouteImport
-      parentRoute: typeof ProcurementGrnRoute
+      parentRoute: typeof rootRouteImport
     }
     '/sourcing/developments_/$id': {
       id: '/sourcing/developments_/$id'
@@ -325,34 +329,6 @@ declare module '@tanstack/react-router' {
     }
   }
 }
-
-interface ProcurementGrnRouteChildren {
-  ProcurementGrnNewRoute: typeof ProcurementGrnNewRoute
-}
-
-const ProcurementGrnRouteChildren: ProcurementGrnRouteChildren = {
-  ProcurementGrnNewRoute: ProcurementGrnNewRoute,
-}
-
-const ProcurementGrnRouteWithChildren = ProcurementGrnRoute._addFileChildren(
-  ProcurementGrnRouteChildren,
-)
-
-interface ProcurementRouteChildren {
-  ProcurementGateInRoute: typeof ProcurementGateInRoute
-  ProcurementGrnRoute: typeof ProcurementGrnRouteWithChildren
-  ProcurementNewRoute: typeof ProcurementNewRoute
-}
-
-const ProcurementRouteChildren: ProcurementRouteChildren = {
-  ProcurementGateInRoute: ProcurementGateInRoute,
-  ProcurementGrnRoute: ProcurementGrnRouteWithChildren,
-  ProcurementNewRoute: ProcurementNewRoute,
-}
-
-const ProcurementRouteWithChildren = ProcurementRoute._addFileChildren(
-  ProcurementRouteChildren,
-)
 
 interface SourcingRouteChildren {
   SourcingDevelopmentsRoute: typeof SourcingDevelopmentsRoute
@@ -376,9 +352,13 @@ const rootRouteChildren: RootRouteChildren = {
   CrmRoute: CrmRoute,
   InventoryRoute: InventoryRoute,
   MyDeskRoute: MyDeskRoute,
-  ProcurementRoute: ProcurementRouteWithChildren,
   QualityRoute: QualityRoute,
   SourcingRoute: SourcingRouteWithChildren,
+  ProcurementGateInRoute: ProcurementGateInRoute,
+  ProcurementNewRoute: ProcurementNewRoute,
+  ProcurementIndexRoute: ProcurementIndexRoute,
+  ProcurementGrnNewRoute: ProcurementGrnNewRoute,
+  ProcurementGrnIndexRoute: ProcurementGrnIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

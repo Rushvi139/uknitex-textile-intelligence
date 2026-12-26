@@ -9,7 +9,7 @@ import { KpiCard, PageHeader, Panel, Pill, Td, Th } from "@/components/erp/primi
 import { qcCases } from "@/lib/erp-data";
 import { cn } from "@/lib/utils";
 
-export const Route = createFileRoute("/procurement/grn")({
+export const Route = createFileRoute("/procurement/grn/")({
   head: () => ({ meta: [{ title: "Goods Receipt (GRN) — UKNITEX Procurement" }] }),
   component: GoodsReceipt,
 });
